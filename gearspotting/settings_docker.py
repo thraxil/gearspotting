@@ -74,6 +74,9 @@ if SENTRY_DSN != "":
             )
         ],
         traces_sample_rate=1.0,
-        send_default_pii=False,
+        data_collection={
+            "user_info": False,
+            "cookies": {"mode": "off"},
+        },
         environment=ENVIRONMENT,
     )
